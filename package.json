@@ -1,0 +1,9 @@
+{
+  "name": "fieldwise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Weather-aware crop health advisory prototype",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

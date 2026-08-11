@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fieldwise — Crop health guidance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">f</span><span>fieldwise</span></a>
+        <nav>
+          <a class="nav-item active" href="#advisory"><span class="nav-icon">⌁</span> New advisory</a>
+          <a class="nav-item" href="#history"><span class="nav-icon">◷</span> My field history</a>
+          <a class="nav-item" href="#weather"><span class="nav-icon">☼</span> Weather &amp; alerts</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="field-card">
+            <div class="field-symbol">⌖</div>
+            <div><strong>North Field</strong><span>3.2 ha · Tomato</span></div>
+            <button aria-label="Switch field">⌄</button>
+          </div>
+          <button class="profile"><span class="avatar">MK</span><span><strong>Maya K.</strong><small>Smallholder</small></span><b>•••</b></button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div class="crumb"><span>Home</span><b>›</b><strong>New advisory</strong></div>
+          <div class="top-actions"><button class="language">EN <span>⌄</span></button><button class="help">?</button></div>
+        </header>
+
+        <section class="hero">
+          <div><p class="eyebrow">FIELD DECISION SUPPORT</p><h1>Know what your crop<br />needs <em>today.</em></h1><p class="hero-copy">Turn a leaf photo and local conditions into the right next step — while there’s still time to act.</p></div>
+          <div class="weather-chip"><span class="sun">☀</span><div><b>26°</b><span>Clear in Nandgaon</span></div><span class="weather-arrow">→</span></div>
+        </section>
+
+        <section class="content-grid" id="advisory">
+          <div class="scan-panel">
+            <div class="section-heading"><div><p class="step">01 / SCAN THE FIELD</p><h2>What are you seeing?</h2></div><span class="optional">Takes about 30 sec</span></div>
+            <label id="dropzone" class="dropzone" for="leaf-upload">
+              <input id="leaf-upload" type="file" accept="image/*" />
+              <div id="upload-empty" class="upload-empty"><span class="scan-icon">⌁</span><strong>Drop a clear leaf photo here</strong><small>or <u>browse from your phone</u></small><p>For best results, photograph one leaf in daylight<br />against a plain background.</p></div>
+              <img id="preview" alt="Uploaded crop leaf" />
+              <button type="button" id="replace-photo" class="replace-photo">Replace photo</button>
+            </label>
+            <div class="context-row">
+              <label>Crop <select id="crop"><option>Tomato</option><option>Maize</option><option>Potato</option><option>Rice</option></select></label>
+              <label>Growth stage <select id="stage"><option>Flowering</option><option>Vegetative</option><option>Fruiting</option><option>Harvest</option></select></label>
+              <label>Area affected <select id="area"><option>A few plants</option><option>One row</option><option>Several rows</option><option>Whole field</option></select></label>
+            </div>
+            <button id="analyze" class="analyze-btn"><span>✦</span> Analyze field conditions <b>→</b></button>
+          </div>
+
+          <aside class="signal-panel">
+            <div class="signal-top"><p class="step">LIVE FIELD SIGNALS</p><span class="live-dot">Live</span></div>
+            <div class="location"><span class="pin">⌖</span><div><small>YOUR LOCATION</small><strong>Nandgaon, Maharashtra</strong><span>Using device location · <a href="#">Change</a></span></div></div>
+            <div class="forecast-label"><span>3-DAY FIELD FORECAST</span><span>Updated 8 min ago</span></div>
+            <div class="forecast">
+              <div><small>TODAY</small><span class="forecast-icon">☀</span><strong>26°</strong><em>Dry</em></div>
+              <div class="selected-day"><small>TUE 14</small><span class="forecast-icon">☼</span><strong>27°</strong><em>Partly cloudy</em></div>
+              <div><small>WED 15</small><span class="forecast-icon">☂</span><strong>23°</strong><em>Rain likely</em></div>
+            </div>
+            <div class="field-note"><span>⌁</span><p><strong>Spray window opens</strong><br />Tomorrow, 6–10 AM</p></div>
+          </aside>
+        </section>
+
+        <section id="result" class="result-section hidden">
+          <div class="result-head"><div><p class="step">YOUR FIELD ADVISORY</p><h2>Likely early blight</h2><p>Detected on tomato leaf · <span id="confidence">92%</span> confidence</p></div><span class="severity">EARLY STAGE</span></div>
+          <div class="advisory-grid">
+            <article class="diagnosis"><span class="mini-icon">✦</span><h3>Act early to protect new growth.</h3><p>The spotting pattern matches early blight, a common fungal disease. It can spread quickly after rain or overhead watering.</p><div class="symptom"><span>○</span><p><b>What to look for</b><br />Brown rings on older leaves, starting near the ground.</p></div></article>
+            <article class="treatment"><p class="card-label">RECOMMENDED ACTION</p><h3>Remove affected leaves, then apply a copper-based fungicide.</h3><ul><li>Prune and discard spotted leaves away from the field.</li><li>Mix and apply only during the safe spray window.</li><li>Avoid overhead watering for the next 3 days.</li></ul><button id="save-plan" class="outline-btn">Save this action plan <span>→</span></button></article>
+            <article class="timing"><p class="card-label">WHEN TO ACT</p><div class="timing-status"><span>✓</span><div><b>Best window: Tomorrow</b><small>6:00 AM – 10:00 AM</small></div></div><div class="rain-warning"><span>☂</span><p><b>Do not spray Wednesday</b><br />Rain may wash treatment away.</p></div><button class="calendar-btn">＋ Add spray reminder</button></article>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast">Action plan saved to your field history.</div>
+    <script src="app.js"></script>
+  </body>
+</html>
